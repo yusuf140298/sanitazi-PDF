@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Sanitasi PDF lokal, OCR dan validasi dokumen."><title>SanitizerPDF — Ruang kerja PDF</title></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="./"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 20 5v7c0 5-4 8-8 10-4-2-8-5-8-10V5z"/><path d="m8 12 3 3 5-6"/></svg></span><span>Sanitizer<span class="brand-accent">PDF</span><small>Ruang kerja dokumen</small></span></a>
+  <div class="nav-title">RUANG KERJA</div>
+  <a class="nav active" href="#workspace"><span class="nav-icon" data-icon="file"></span> Sanitasi PDF</a>
+  <a class="nav" href="#results"><span class="nav-icon" data-icon="check"></span> Hasil & validasi</a>
+  <a class="nav" href="#guide"><span class="nav-icon" data-icon="info"></span> Panduan</a>
+  <div class="side-bottom"><div class="privacy"><span class="privacy-icon" data-icon="lock"></span><strong>Privasi lokal</strong><p>File diproses di perangkat Anda. Tidak ada unggahan dokumen ke server.</p></div><small>Versi 2.0 · Independen, bukan layanan BPJS</small></div>
+</aside>
+<main id="workspace">
+<header class="topbar"><div class="crumb">Dokumen <span>/</span> Sanitasi PDF</div><div class="local-status"><i></i> Pemrosesan lokal</div></header>
+<div class="content">
+<section class="intro"><div><p class="eyebrow">PERSIAPAN DOKUMEN JKN</p><h1>Sanitasi PDF</h1><p>Bersihkan struktur, pertahankan tampilan, dan buat dokumen siap diperiksa sebelum diunggah.</p></div><span class="version">v2.0</span></section>
+<div class="workspace">
+<section class="panel upload-panel">
+<div class="panel-head"><div><h2>Dokumen sumber</h2><p>Pilih satu atau beberapa file PDF.</p></div><span id="count" class="pill">0 file</span></div>
+<div id="drop" class="drop" tabindex="0" role="button" aria-label="Pilih atau seret file PDF"><span class="upload-icon" data-icon="upload"></span><h3>Seret PDF ke sini</h3><p>atau pilih file dari perangkat Anda</p><button id="choose" class="button secondary" type="button">Pilih file PDF</button><small>Maks. 100 MiB / file · 150 halaman / file</small></div>
+<input type="file" id="fileInput" accept=".pdf,application/pdf" multiple hidden>
+<div id="queue" class="queue" aria-live="polite"></div>
+<div id="queueEmpty" class="empty">Belum ada dokumen di antrean.</div>
+<div id="notices" class="notice-list" aria-live="polite"></div>
+</section>
+<section class="panel settings">
+<div class="panel-head"><div><h2>Pengaturan</h2><p>Tentukan hasil sanitasi.</p></div><span class="heading-icon" data-icon="settings"></span></div>
+<label for="mode">Lapisan teks</label><select id="mode"><option value="hybrid">Hybrid — teks asli + OCR</option><option value="ocr">OCR visual — dari gambar saja</option><option value="image">Gambar saja — tanpa OCR</option></select><p id="modeHint" class="help"></p>
+<label for="preset">Kualitas PDF</label><div class="presets" id="preset" role="group" aria-label="Kualitas PDF"><button data-preset="small" type="button">Ringkas<small>150 dpi</small></button><button data-preset="balanced" type="button" class="selected">Seimbang<small>200 dpi</small></button><button data-preset="high" type="button">Detail<small>300 dpi</small></button></div>
+<label for="limit">Target ukuran maksimal (MiB)</label><input type="number" id="limit" inputmode="decimal" min="0" max="100" step="0.1" value="0"><p class="help">0 = tanpa target. Batas JKN Drive harus dikonfirmasi.</p>
+<label for="lang">Bahasa OCR</label><select id="lang"><option value="ind+eng">Indonesia + Inggris</option><option value="ind">Indonesia</option><option value="eng">Inggris</option></select>
+<label class="checkline"><input type="checkbox" id="strict" checked><span>Blokir unduhan jika halaman nonkosong tidak memiliki teks terverifikasi.</span></label>
+<label class="checkline"><input type="checkbox" id="signed"><span>Izinkan salinan dari dokumen bertanda tangan digital (tanda tangan tidak dipertahankan).</span></label>
+<div class="action-row"><button id="start" class="button primary" disabled><span data-icon="shield"></span> Mulai sanitasi</button><button id="cancel" class="button secondary" hidden>Batalkan</button></div>
+<div class="progress-track" id="progressTrack" hidden><div id="progressBar"></div></div><p id="progressText" class="help" aria-live="polite"></p>
+</section>
+</div>
+<section class="panel results" id="results"><div class="panel-head"><div><h2>Hasil & validasi</h2><p>Periksa status, ukuran, dan laporan tiap halaman sebelum mengunggah.</p></div><button id="clear" class="text-button" disabled>Hapus semua</button></div><div id="summary" class="summary"><div><small>Diproses</small><strong id="totalDone">0</strong></div><div><small>Terverifikasi lokal</small><strong id="totalPass">0</strong></div><div><small>Perlu tinjauan</small><strong id="totalReview">0</strong></div></div><div id="resultList" aria-live="polite"><div class="empty result-empty"><span data-icon="file"></span><strong>Hasil akan muncul di sini</strong><p>Tambahkan dokumen dan jalankan sanitasi.</p></div></div></section>
+<section class="panel guide" id="guide"><h2>Yang perlu diketahui</h2><div class="guide-grid"><div><span data-icon="shield"></span><h3>Bangun ulang PDF</h3><p>Halaman dirender menjadi gambar dan disusun ke PDF baru. Skrip, lampiran, tautan, form interaktif, dan metadata sumber tidak disalin. Tampilan perlu diperiksa terutama stempel dan formulir.</p></div><div><span data-icon="search"></span><h3>OCR bukan jaminan akurasi</h3><p>Hybrid memakai teks asli bila tersedia; OCR visual mengekstrak ulang dari gambar. Periksa angka, nama dan data medis terhadap dokumen asli.</p></div><div><span data-icon="info"></span><h3>Validasi bukan persetujuan BPJS</h3><p>Pemeriksaan lokal bukan pemindaian antivirus atau konfirmasi penerimaan JKN Drive. Simpan dokumen asli. PDF bertanda tangan digital kehilangan keabsahan tanda tangan saat dibangun ulang.</p></div></div></section>
+<footer>SanitizerPDF · Dokumen tidak disimpan setelah halaman ditutup.</footer>
+</div></main>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body></html>

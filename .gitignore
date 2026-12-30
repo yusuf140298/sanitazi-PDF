@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/vendor/
+tests/artifacts/
+tests/test.log
+chromium
