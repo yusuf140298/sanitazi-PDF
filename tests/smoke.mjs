@@ -23,7 +23,7 @@ try{
  const external=[];page.on('request',r=>{if(!r.url().startsWith(origin)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))external.push(r.url())});
  await page.goto(origin);await page.locator('#modeHint').waitFor();
  await mkdir('tests/artifacts',{recursive:true});
- await page.screenshot({path:'tests/artifacts/desktop.png',fullPage:true});
+ if(!process.env.SKIP_SCREENSHOTS)await page.screenshot({path:'tests/artifacts/desktop.png',fullPage:true});
  const png=await page.evaluate(()=>{
    const c=document.createElement('canvas');c.width=1200;c.height=800;const g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,1200,800);g.fillStyle='black';g.font='bold 55px Arial';g.fillText('DOKUMEN UJI BPJS',60,120);g.font='40px Arial';g.fillText('Nomor simulasi 123456789',60,210);g.fillText('Contoh pemeriksaan dokumen',60,290);return c.toDataURL('image/png').split(',')[1];
  });
@@ -48,7 +48,7 @@ try{
  const dlPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Unduh PDF'}).click();const dl=await dlPromise;const output=await PDFDocument.load(await readFile(await dl.path()));
  assert.equal(output.getPageCount(),3);assert.equal(output.catalog.has(PDFName.of('Names')),false);
  assert.equal(output.catalog.has(PDFName.of('OpenAction')),false);
- await page.locator('.result-detail summary').click();await page.screenshot({path:'tests/artifacts/result.png',fullPage:true});
+ await page.locator('.result-detail summary').click();if(!process.env.SKIP_SCREENSHOTS)await page.screenshot({path:'tests/artifacts/result.png',fullPage:true});
  await page.locator('#clear').click();await page.locator('#mode').selectOption('image');await page.locator('#fileInput').setInputFiles({name:'uji-gambar.pdf',mimeType:'application/pdf',buffer:pdf});
  await page.locator('#start').click();await page.locator('.result-card').waitFor({timeout:90000});
  assert.match(await page.locator('.result-card .status').innerText(),/Perlu tinjauan/);
@@ -69,5 +69,5 @@ try{
  await page.locator('#clear').click();await page.locator('#fileInput').setInputFiles({name:'bukan.pdf',mimeType:'application/pdf',buffer:Buffer.from('bukan pdf')});await page.locator('#start').click();await page.locator('.result-card').waitFor({timeout:15000});
  assert.equal(await page.locator('.result-card .status').innerText(),'Gagal');
  console.log('VALIDASI INPUT OK');assert.deepEqual(external,[]);console.log('Tidak ada request origin eksternal; PASS');
- await page.setViewportSize({width:390,height:844});await page.locator('#clear').click();await page.screenshot({path:'tests/artifacts/mobile.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});await page.locator('#clear').click();if(!process.env.SKIP_SCREENSHOTS)await page.screenshot({path:'tests/artifacts/mobile.png',fullPage:true});
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
