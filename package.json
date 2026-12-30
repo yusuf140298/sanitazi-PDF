@@ -6,7 +6,8 @@
     "dev": "node scripts/assets.mjs && vite --host 127.0.0.1",
     "build": "node scripts/assets.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node tests/smoke.mjs"
+    "test": "node tests/smoke.mjs && node tests/folders.mjs",
+    "test:folders": "node tests/folders.mjs"
   },
   "keywords": [],
   "author": "",

@@ -3,10 +3,10 @@ Aplikasi independen untuk persiapan file PDF sebelum diunggah ke JKN Drive BPJS.
 
 ## Cara pakai
 1. Unduh atau deploy berkas produksi. Jalankan melalui HTTP/HTTPS (jangan membuka index.html menggunakan file://).
-2. Masukkan PDF. Pilih mode Hybrid untuk teks sumber yang sudah terbaca dan OCR pada halaman yang tidak punya teks; pilih OCR visual untuk ekstraksi ulang dari tampilan, atau Gambar saja untuk salinan tanpa teks.
+2. Masukkan PDF melalui **Pilih file PDF**, atau gunakan **Pilih folder** untuk membaca PDF di dalam folder beserta subfoldernya. File selain PDF diabaikan; batas antrean tetap 25 PDF (kelebihan tidak dimasukkan dan diberi pemberitahuan). Anda dapat menambahkan folder lain dengan memilihnya kembali. Pilih mode Hybrid untuk teks sumber yang sudah terbaca dan OCR pada halaman yang tidak punya teks; pilih OCR visual untuk ekstraksi ulang dari tampilan, atau Gambar saja untuk salinan tanpa teks.
 3. Pilih kualitas dan target ukuran dalam MiB sesuai batas upload yang berlaku (0 berarti tanpa target). Target bersifat best effort, bukan jaminan.
 4. Klik Mulai sanitasi. Buka laporan per halaman. Periksa seluruh tampilan dan teks terhadap sumber.
-5. Unduh PDF jika validasi lokal memungkinkan. Laporan JSON dapat diunduh secara terpisah. Laporan memuat nama file, bukan isi teks.
+5. Unduh PDF jika validasi lokal memungkinkan. Untuk input folder, tombol **Unduh folder ZIP** mengunduh hasil per folder pilihan dengan struktur subfolder dan nama PDF dipertahankan. Nama yang bertabrakan setelah penyesuaian karakter diberi nomor. ZIP hanya memuat PDF yang boleh diunduh; hasil gagal, diblokir, dibatalkan, dan belum selesai tidak disertakan. Jumlah PDF siap diunduh ditampilkan; tombol ZIP tersedia setelah pemrosesan berhenti. Ekstrak ZIP untuk mendapatkan folder hasil. Laporan JSON dapat diunduh secara terpisah. Laporan memuat nama file dan jalur relatif folder, bukan isi teks.
 6. Upload secara manual melalui JKN Drive. Simpan PDF asli secara terpisah.
 
 ## Deploy Cloudflare Pages
@@ -50,7 +50,7 @@ Jika Chromium sistem tersedia, set variabel lingkungan CHROMIUM ke executable br
 - mode strict tanpa text layer;
 - penolakan marker tanda tangan;
 - penolakan berkas bukan PDF dan pemeriksaan permintaan origin.
-Screenshot uji tersimpan di tests/artifacts (dihasilkan ulang saat menjalankan tes).
+Tes juga mencakup pemilihan folder, subfolder, unduhan ZIP terpisah, duplikasi input, penolakan file, unduhan PDF satuan, dan batas antrean. Jalankan `npm run test:folders` untuk tes fitur folder saja setelah build. Screenshot uji tersimpan di tests/artifacts (dihasilkan ulang saat menjalankan tes). Jika lingkungan tidak mendukung pengambilan screenshot, set `SKIP_SCREENSHOTS=1` untuk menjalankan seluruh pemeriksaan fungsional tanpa screenshot.
 
 ## Lisensi dependensi
 Paket npm versi terkunci dari package-lock.json; lisensi upstream ada pada vendor/licenses dan direktori masing-masing aset. Tesseract.js dan PDF.js memakai Apache-2.0, pdf-lib dan fontkit MIT, Inter SIL OFL 1.1; model Tesseract berasal dari paket @tesseract.js-data dan repo tessdata (data OCR asli proyek Tesseract). Lihat THIRD_PARTY.md.
