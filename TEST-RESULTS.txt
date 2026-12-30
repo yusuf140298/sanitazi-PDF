@@ -1,0 +1,2 @@
+Uji otomatis: lulus pada Chromium headless, 30 Desember 2026.
+Hybrid native + scan + kosong + JavaScript/lampiran, gambar saja, strict OCR nonteks, marker tanda tangan, PDF invalid, dan tanpa request lintas origin.
